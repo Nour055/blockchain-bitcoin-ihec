@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Blockchain et Bitcoin _ Nour Hamza</title>
+<meta name="claude:search" content="Diaporama interactif en français sur la blockchain et le Bitcoin : minage SHA-256 en direct, chaîne de blocs modifiable, halving, clés et signatures, transaction Alice vers Bob. Sommaire cliquable et bouton de retour. Navigation aux flèches ou au balayage. Fond sombre violet et cyan, style néon, proche d’une présentation de cours de sécurité informatique.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0b0820;--bg2:#15103a;--ink:#f2efff;--mute:#a59fd0;--line:#3a2f84;--a:#8b5cf6;--b:#22d3ee;--g:#fbbf24;--ok:#34d399;--bad:#fb7185;--glass:rgba(139,92,246,.12);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f5ff;--bg2:#ece7ff;--ink:#1a1240;--mute:#5b5390;--line:#c6baf5;--a:#6d3df0;--b:#0891b2;--g:#b45309;--ok:#047857;--bad:#be123c;--glass:rgba(109,61,240,.08);color-scheme:light}}
+:root[data-theme="light"]{--bg:#f7f5ff;--bg2:#ece7ff;--ink:#1a1240;--mute:#5b5390;--line:#c6baf5;--a:#6d3df0;--b:#0891b2;--g:#b45309;--ok:#047857;--bad:#be123c;--glass:rgba(109,61,240,.08);color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 clamp(15px,1.7vw,22px)/1.55 system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 45% at 85% 0,rgba(139,92,246,.28),transparent),radial-gradient(50% 40% at 0 90%,rgba(34,211,238,.14),transparent)}
+#bar{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:20;transition:width .3s}
+.s{position:absolute;inset:0;padding:clamp(28px,6vh,64px) clamp(20px,6vw,96px) 84px;display:none;flex-direction:column;justify-content:center;justify-content:safe center;overflow:auto}
+.s.on{display:flex;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.s.on{animation:none}}
+h1,h2,h3{margin:0 0 .4em;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(40px,9vw,120px);font-weight:700}h2{font-size:clamp(28px,4.6vw,60px);font-weight:700}h3{font-size:1.1em}
+.g{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--mute);margin:.3em 0 .8em;max-width:62ch}b{color:var(--ink)}
+.k{font:600 .7em ui-monospace,Menlo,Consolas,monospace;color:var(--b);margin-bottom:.8em}
+.row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:10px}
+.box{border:1px solid var(--line);background:var(--glass);border-radius:20px;padding:20px}.box p{margin:0}
+.take{margin-top:18px;border-left:4px solid var(--b);padding:10px 16px;background:var(--glass);border-radius:0 14px 14px 0;color:var(--ink)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.62em;word-break:break-all}
+button{font:600 .7em system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,var(--a),#4f8df7);border:0;border-radius:99px;padding:10px 20px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+button.alt,.tabs button{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button[aria-selected=true]{background:var(--a);border-color:var(--a);color:#fff}
+input[type=range]{accent-color:var(--b);width:100%}
+textarea,input[type=text]{width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:.62em ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.hash{font:600 .7em/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:var(--mute);min-height:3em}.hash i{font-style:normal;color:var(--ok);text-shadow:0 0 12px var(--ok)}
+.stat{font-weight:800;font-size:1.7em}.stat small{display:block;font:400 .45em system-ui;color:var(--mute)}
+.coin{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 30px system-ui;color:#3b2300;background:radial-gradient(circle at 30% 30%,#fde68a,var(--g));box-shadow:0 0 28px rgba(251,191,36,.5)}
+.orb{position:absolute;right:2%;top:50%;transform:translateY(-50%);font:800 clamp(220px,40vw,520px)/1 system-ui;color:transparent;-webkit-text-stroke:1px var(--line);opacity:.55;pointer-events:none;user-select:none}
+.by{margin-top:clamp(24px,5vh,48px);padding-left:18px;border-left:3px solid var(--b)}.by span,.by small{display:block;font-size:.7em;color:var(--mute)}.by strong{font-size:1.9em;line-height:1.2}.by em{font-style:normal;font-weight:600;color:var(--b)}
+.chain{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.blk{border:2px solid var(--ok);border-radius:18px;padding:14px;background:var(--glass);transition:.2s}.blk.bad{border-color:var(--bad);box-shadow:0 0 24px rgba(251,113,133,.3)}
+.blk h3{display:flex;justify-content:space-between}.st{font-size:.65em;color:var(--ok)}.bad .st{color:var(--bad)}
+.blk dl{margin:8px 0;font-size:.6em;color:var(--mute)}.blk dd{margin:0 0 6px;color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:clamp(110px,24vh,200px);margin:12px 0}
+.bar{flex:1;background:linear-gradient(var(--g),#d97706);border-radius:10px 10px 0 0;min-height:6px;opacity:.35;padding:0;border:0;transition:height .4s,opacity .2s}.bar.on{opacity:1;box-shadow:0 0 20px rgba(251,191,36,.45)}.bar.past{opacity:.7}
+.prog{height:14px;border-radius:9px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.prog div{height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .4s}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.node{flex:1;min-width:84px;text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:14px;font-size:.75em;color:var(--mute);transition:.3s}.node.on{color:var(--ink);border-color:var(--b);background:rgba(34,211,238,.15);box-shadow:0 0 22px rgba(34,211,238,.3)}
+ul.c{list-style:none;padding:0;margin:8px 0;display:grid;gap:12px}ul.c li{padding:12px 16px 12px 20px;border:1px solid var(--line);border-left:5px solid var(--k);border-radius:14px;background:var(--glass);color:var(--mute)}ul.c b{display:block}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}.cols>*{min-width:0}
+pre{margin:0 0 12px;padding:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow-x:auto;font:.58em/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+ol.ex{margin:0;padding-left:1.2em;color:var(--mute);font-size:.8em}ol.ex li{margin-bottom:6px}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;color:var(--b)}
+.demo{display:grid;gap:10px}.demo label{font-size:.7em;color:var(--mute)}.demo .o{font:.6em/1.6 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:var(--ink)}.demo .o i{font-style:normal;color:var(--ok);text-shadow:0 0 10px var(--ok)}.ok{color:var(--ok)}.ko{color:var(--bad)}
+.big{align-items:flex-start;justify-content:center}.big .pt{font:800 clamp(80px,16vw,200px)/1 system-ui;margin:0}
+ul.toc{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:2px}
+ul.toc a{display:block;padding:5px 8px;border-radius:10px;color:var(--mute);text-decoration:none;font-size:.85em;cursor:pointer}
+ul.toc a:hover,ul.toc a:focus-visible{background:var(--glass);color:var(--ink)}
+ul.toc a b{color:var(--b);font-family:ui-monospace,Menlo,Consolas,monospace;margin-right:.5em}
+#ui{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 60%)}
+#ui .n{margin-left:auto;font:600 .65em ui-monospace,monospace;color:var(--mute)}#ui button{padding:9px 16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer}.dots i.on{background:var(--b);box-shadow:0 0 8px var(--b)}
+@media(max-width:600px){.dots{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<main id="deck">
+
+<section class="s" id="s1"><div class="orb" aria-hidden="true">₿</div>
+ <div class="k" style="position:relative">Sécurité des systèmes IT</div>
+ <h1 style="position:relative">Blockchain<br><span class="g">et Bitcoin</span></h1>
+ <p style="position:relative;font-size:1.1em">Comprendre les fondements et le fonctionnement <br> des systèmes décentralisés.</p>
+ <div class="by" style="position:relative"><span>Présentée par</span><strong>Nour Hamza</strong><em><br>3 BI Groupe 1</em><small>Année universitaire 2026–2027</small></div>
+</section>
+
+<section class="s" id="sum"><h2><span class="g">Sommaire</span></h2><div class="row">
+ <div class="box"><h3><span class="g">PARTIE A</span></h3><p style="margin-bottom:10px">Comprendre la blockchain et Bitcoin</p>
+  <ul class="toc"><li><a data-go="s3"><b>A1.</b>Monnaie et confiance</a></li><li><a data-go="s5"><b>A2.</b>Fondements de la blockchain</a></li><li><a data-go="s7"><b>A3.</b>Minage et consensus</a></li><li><a data-go="s8"><b>A4.</b>Économie du Bitcoin</a></li><li><a data-go="s9"><b>A5.</b>Sécurité et transactions</a></li><li><a data-go="s10"><b>A6.</b>Écosystème et applications</a></li></ul>
+  <button data-go="sA">Aller à la partie A</button></div>
+ <div class="box"><h3><span class="g">PARTIE B</span></h3><p style="margin-bottom:10px">Comprendre le code</p>
+  <ul class="toc"><li><a data-go="b1"><b>B1.</b>Fonction de hachage</a></li><li><a data-go="b2"><b>B2.</b>Nonce et encodage</a></li><li><a data-go="b3"><b>B3.</b>Preuve de travail</a></li><li><a data-go="b4"><b>B4.</b>Cible et difficulté</a></li><li><a data-go="b5"><b>B5.</b>Ajustement de difficulté</a></li><li><a data-go="b6"><b>B6.</b>En-tête et double hash</a></li></ul>
+  <button data-go="sB">Aller à la partie B</button></div></div></section>
+
+<section class="s big" id="sA"><div class="k">PARTIE A</div><h1><span class="g">Comprendre</span><br>la blockchain<br>et Bitcoin</h1><p style="font-size:1.1em">Monnaie, confiance, blocs, chaînage, preuve de travail, clés et cryptomonnaies.</p></section>
+
+<section class="s" id="s2"><div style="max-width:660px;width:100%">
+ <div class="k">Pour commencer</div><h2>Mine un <span class="g">bloc</span></h2>
+ <p>Trouver un hash qui commence par des zéros demande du travail, le vérifier est immédiat.</p>
+ <div class="box" aria-live="polite">
+  <div style="display:flex;gap:14px;align-items:center"><div class="coin">₿</div><span class="mono" style="color:var(--mute)">SHA-256 calculé dans ton navigateur</span></div>
+  <div class="hash" id="mh">Le hash cherché doit commencer par des zéros.</div>
+  <label for="diff" style="font-size:.8em">Difficulté : <b id="dv">3</b> zéros au début</label>
+  <input type="range" id="diff" min="1" max="5" value="3">
+  <div style="display:flex;gap:28px;margin:10px 0"><div class="stat" id="mn">0<small>nonce testé</small></div><div class="stat" id="mt">0 s<small>durée</small></div></div>
+  <button id="mb">Lancer le minage</button>
+ </div>
+ <p style="font-size:.75em;margin-top:10px">Chaque zéro de plus rend la recherche 16 fois plus longue : c’est la preuve de travail.</p>
+</div></section>
+
+<section class="s" id="s3"><div class="k">A1 · Monnaie et confiance</div>
+ <h2>Blockchain <span class="g">≠</span> Bitcoin</h2>
+ <div class="row">
+  <div class="box"><h3>Blockchain</h3><p>Un registre partagé entre plusieurs ordinateurs. Les données sont regroupées en <b>blocs</b>, reliés par des empreintes cryptographiques et vérifiés selon des règles communes.</p></div>
+  <div class="box"><h3>Bitcoin</h3><p>Une monnaie numérique et un réseau pair-à-pair lancé en <b>2009</b>. Il utilise une blockchain pour enregistrer les transactions et empêcher la <b>double dépense</b>.</p></div>
+ </div>
+ <div class="take"><b>À retenir :</b> Bitcoin utilise une blockchain, mais toutes les blockchains ne sont pas Bitcoin.</div>
+</section>
+
+<section class="s" id="s4"><div class="k">A1 · Monnaie et confiance</div>
+ <h2>Pourquoi <span class="g">Bitcoin</span> ?</h2>
+ <div class="row">
+  <div class="box"><h3>Monnaie et confiance</h3><p>La monnaie sert à <b>échanger</b>, <b>mesurer</b> la valeur et <b>conserver</b> du pouvoir d’achat. Elle repose sur une confiance traditionnellement assurée par les banques.</p></div>
+  <div class="box"><h3>La double dépense</h3><p>Un fichier numérique se copie facilement. Bitcoin la résout avec un registre partagé, des règles ouvertes et la preuve de travail.</p></div>
+ </div>
+ <div class="box" style="margin-top:16px"><div class="tabs" id="tlt"></div><p id="tlp" style="color:var(--ink)"></p></div>
+</section>
+
+<section class="s" id="s5"><div class="k">A2 · Fondements de la blockchain</div>
+ <h2>Les 4 briques de la <span class="g">blockchain</span></h2>
+ <div class="box"><div class="tabs" id="bt"></div><div id="bc" style="min-height:80px"></div>
+  <label for="hin" style="font-size:.8em;color:var(--mute)">Essaie l’empreinte : change une seule lettre.</label>
+  <input type="text" id="hin" value="Alice envoie 1 BTC à Bob"><div class="hash" id="hout" style="margin-top:8px"></div></div>
+</section>
+
+<section class="s" id="s6"><div class="k">A2 · Fondements de la blockchain</div><h2>Structure d’un bloc et <span class="g">chaînage</span></h2>
+ <p>Modifie les données d’un bloc : il devient invalide, et les suivants aussi. Pour réparer, il faut re-miner.</p>
+ <div class="chain" id="chain"></div>
+ <div class="take"><b>À retenir :</b> le chaînage par empreintes rend toute modification immédiatement détectable.</div>
+</section>
+
+<section class="s" id="s7"><div class="k">A3 · Minage et consensus</div>
+ <h2>Preuve de travail et <span class="g">consensus</span></h2>
+ <div class="row">
+  <div class="box"><h3>Preuve de travail</h3><p>Les mineurs cherchent un <b>nonce</b> tel que l’empreinte du bloc respecte la difficulté donnée.</p></div>
+  <div class="box"><h3>Consensus du réseau</h3><p>Le réseau retient la chaîne valide au <b>plus grand travail cumulé</b>, pas simplement la plus longue.</p></div>
+  <div class="box"><h3>Récompense du mineur</h3><p>De nouveaux bitcoins créés, plus les frais de transaction payés par les utilisateurs.</p></div>
+ </div>
+</section>
+
+<section class="s" id="s8"><div class="k">A4 · Économie du Bitcoin</div><h2>Récompense et <span class="g">halving</span></h2>
+ <p>Tous les <b>210 000 blocs</b> (environ 4 ans), la récompense est divisée par deux. Clique sur une époque.</p>
+ <div class="box"><div class="bars" id="bars"></div>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div class="stat" id="hr">50 BTC<small>par bloc</small></div><div class="stat" id="hs">0 %<small>des 21 millions déjà émis</small></div><div class="stat">≈ 10 min<small>un bloc en moyenne</small></div></div>
+  <div class="prog" style="margin-top:12px"><div id="hp"></div></div></div>
+</section>
+
+<section class="s" id="s9"><div class="k">A5 · Sécurité et transactions</div>
+ <h2>Clés et <span class="g">signatures</span></h2>
+ <div class="row">
+  <div class="box"><h3>Clé privée</h3><p>Secrète, connue du seul propriétaire. Elle sert à <b>signer</b> les transactions.</p></div>
+  <div class="box"><h3>Clé publique</h3><p>Dérivée de la clé privée et partagée avec tous. Elle sert à <b>vérifier</b> la signature.</p></div>
+  <div class="box"><h3>Portefeuille</h3><p>Application (logicielle, matérielle ou en ligne) pour gérer ses clés, envoyer, recevoir et voir son solde.</p></div>
+ </div>
+ <div class="take"><b>À retenir :</b> la clé privée signe, la clé publique vérifie, le portefeuille gère l’ensemble.</div>
+</section>
+
+<section class="s" id="s13"><div class="k">A5 · Sécurité et transactions</div>
+ <h2>Alice envoie 0,5 BTC à <span class="g">Bob</span></h2>
+ <div class="box"><div class="flow" id="fl"></div><div class="tabs" id="tt"></div><p id="tp" style="color:var(--ink);min-height:3.2em"></p></div>
+</section>
+
+<section class="s" id="s10"><div class="k">A6 · Écosystème et applications</div>
+ <h2>Quatre familles, quatre <span class="g">objectifs</span></h2>
+ <div class="row">
+  <div class="box" style="border-color:var(--g)"><h3>Bitcoin (BTC)</h3><p>Première cryptomonnaie (2009), décentralisée, offre limitée à 21 millions. <b>Usage :</b> réserve de valeur et paiement.</p></div>
+  <div class="box" style="border-color:var(--a)"><h3>Ethereum (ETH)</h3><p>Plateforme (2015) pour applications décentralisées et contrats intelligents. <b>Usage :</b> écosystème programmable.</p></div>
+  <div class="box" style="border-color:var(--ok)"><h3>Stablecoins</h3><p>Adossés à un actif (1 USDT ≈ 1 USD). <b>Usage :</b> paiements et échanges stables.</p></div>
+  <div class="box" style="border-color:var(--b)"><h3>MNBC (CBDC)</h3><p>Monnaies numériques émises par une banque centrale, centralisées et contrôlées par l’autorité publique.</p></div>
+ </div>
+</section>
+
+<section class="s" id="s11"><div class="k">A6 · Écosystème et applications</div>
+ <h2>Avantages, limites et <span class="g">risques</span></h2>
+ <div class="tabs" id="bxt"></div><ul class="c" id="bxl"></ul>
+ <div class="take"><b>À retenir :</b> une technologie prometteuse, qui exige un usage responsable et un cadre réglementaire adapté.</div>
+</section>
+
+<section class="s" id="s12"><div class="k">A6 · Écosystème et applications</div><h2>Applications et <span class="g">avenir</span></h2>
+ <div class="row">
+  <div class="box" style="border-top:4px solid var(--g)"><h3>Finance</h3><p>Paiements, transferts internationaux, finance décentralisée (DeFi).</p></div>
+  <div class="box" style="border-top:4px solid var(--ok)"><h3>Traçabilité</h3><p>Suivi d’un produit tout au long de la chaîne d’approvisionnement.</p></div>
+  <div class="box" style="border-top:4px solid var(--b)"><h3>Identité numérique</h3><p>Identités souveraines et sécurisées, contrôlées par la personne.</p></div>
+  <div class="box" style="border-top:4px solid var(--a)"><h3>Actifs numériques</h3><p>NFT, jeux et économie numérique.</p></div>
+ </div>
+ <div class="row">
+  <div class="take" style="margin:0"><b>Adoption croissante</b><br>Entreprises et institutions.</div>
+  <div class="take" style="margin:0"><b>Nouveaux usages</b><br>Santé, éducation, administration, IoT.</div>
+  <div class="take" style="margin:0"><b>Solutions plus durables</b><br>Proof of Stake, blockchains vertes.</div>
+ </div>
+</section>
+
+<section class="s big" id="sB"><div class="k">PARTIE B</div><h1><span class="g">Comprendre</span><br>le code</h1><p style="font-size:1.1em">comment ces concepts sont réalisés techniquement dans le code JavaScript (Node.js) ?</p></section>
+
+<section class="s" id="b1"><div class="k">B1 · Fonction de hachage</div><h2>Le <span class="g">hash</span></h2><div class="cols"><div>
+<pre>var crypto = require("crypto");
+var hash = function(buffer) {
+  var f = crypto.createHash('sha256');
+  var h = f.update(buffer);
+  return h.digest();
+};</pre>
+<ol class="ex"><li><code>createHash('sha256')</code> crée un calculateur d’empreintes de 256 bits (32 octets).</li><li><code>update(buffer)</code> reçoit les octets du message, <code>digest()</code> renvoie l’empreinte.</li><li>« hello world » donne une empreinte qui commence par <code>b94d27b9…</code>.</li><li>Un seul bit changé donne une empreinte totalement différente : c’est la base de l’infalsifiabilité.</li></ol></div>
+<div class="box demo"><label for="d1">Message</label><input type="text" id="d1" value="hello world"><div class="o" id="o1"></div></div></div></section>
+
+<section class="s" id="b2"><div class="k">B2 · Nonce et encodage</div><h2>Le nonce en <span class="g">Little-Endian</span></h2><div class="cols"><div>
+<pre>var numberToInt32LE = function (n) {
+  var buffer = new Buffer(4);
+  buffer.writeUInt32LE(n, 0);
+  return buffer;
+};
+hash(Buffer.concat([message, nonce]));</pre>
+<ol class="ex"><li>Le nonce est une valeur ajoutée au message pour changer son empreinte. Il tient sur 4 octets.</li><li><code>writeUInt32LE</code> écrit l’octet de poids faible en premier : 1000 vaut <code>000003e8</code> en Big-Endian et <code>e8030000</code> en Little-Endian.</li><li><code>Buffer.concat</code> colle le nonce à la fin du message avant le hash.</li></ol></div>
+<div class="box demo"><label for="d2">Nonce (entier)</label><input type="text" id="d2" value="1000" inputmode="numeric"><div class="o" id="o2"></div></div></div></section>
+
+<section class="s" id="b3"><div class="k">B3 · Preuve de travail</div><h2><span class="g">calculateProofOfWork</span></h2><div class="cols"><div>
+<pre>var calculateProofOfWork = function(proof, message) {
+  var len = proof.length;
+  for (var nonce = 0; ; nonce++) {
+    var nonceLE = numberToInt32LE(nonce);
+    var hashCode = hash(Buffer.concat([message, nonceLE]));
+    var result = hashCode.toReverseHexaNotation();
+    if (result.substr(0, len) == proof) return nonceLE;
+  }
+};</pre>
+<ol class="ex"><li><code>toReverseHexaNotation</code> affiche les octets à l’envers, car Bitcoin lit l’empreinte comme un nombre Little-Endian.</li><li>La boucle essaie <code>nonce = 0, 1, 2…</code> jusqu’à ce que l’empreinte commence par les zéros demandés.</li><li>Chance de réussite par essai : <code>1 / 2<sup>N</sup></code> pour N bits à zéro. Dans le document : 3 zéros ≈ 254 ms, 5 zéros ≈ 12 s.</li><li>Trouver coûte cher, vérifier ne demande qu’un hash.</li></ol></div>
+<div class="box demo"><label for="d3">Message</label><input type="text" id="d3" value="hello world"><label>Chiffres « 0 » exigés : <b id="z3">2</b></label><input type="range" id="r3" min="1" max="4" value="2"><div><button id="go3">Chercher le nonce</button></div><div class="o" id="o3"></div></div></div></section>
+
+<section class="s" id="b4"><div class="k">B4 · Cible et difficulté</div><h2>Cible et <span class="g">bits</span></h2><div class="cols"><div>
+<pre>var bits = 0x04012345;
+var exponent = (bits &amp; 0xFF000000) &gt;&gt; 24;
+var mantissa = (bits &amp; 0x007FFFFF);
+var target = mantissa &lt;&lt; (8 * (exponent-3));
+// target.toString(16) → '1234500'</pre>
+<ol class="ex"><li>Bitcoin exige que l’empreinte soit inférieure ou égale à une <b>cible</b>.</li><li>Les 32 bits de <code>bits</code> : l’octet de poids fort est l’exposant, le reste forme la mantisse.</li><li>Cible = mantisse × 256<sup>(exposant − 3)</sup>.</li><li>Le décalage JavaScript est limité à 32 bits : la démo utilise <code>BigInt</code>.</li><li>Indice de difficulté = cible limite (<code>0x1d00ffff</code>) / cible courante.</li></ol></div>
+<div class="box demo"><label for="d4">bits (hexadécimal)</label><input type="text" id="d4" value="1d00ffff"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="alt" data-v="1d00ffff">Genesis</button><button class="alt" data-v="1a44b9f2">Bloc 125552</button><button class="alt" data-v="04012345">0x04012345</button></div><div class="o" id="o4"></div></div></div></section>
+
+<section class="s" id="b5"><div class="k">B5 · Ajustement de difficulté</div><h2>Tous les <span class="g">2016 blocs</span></h2><div class="cols"><ol class="ex" style="font-size:.95em"><li>Objectif : un bloc toutes les 10 minutes, soit 6 blocs par heure.</li><li>Sur 14 jours : 14 × 24 × 6 = <b>2016 blocs</b>.</li><li>Tous les 2016 blocs, la cible est multipliée par (durée réelle) / (14 jours). Blocs trop rapides : la cible baisse et le travail devient plus difficile.</li></ol>
+<div class="box demo"><label for="r5">Durée réelle des 2016 derniers blocs : <b id="z5">12</b> jours</label><input type="range" id="r5" min="7" max="28" value="12"><div class="o" id="o5"></div></div></div></section>
+
+<section class="s" id="b6"><div class="k">B6 · En-tête et double hash</div><h2>L’en-tête et le <span class="g">double hash</span></h2><div class="cols"><div>
+<pre>var header = { version: 1,
+  previousBlockHash: '0000…0000',
+  merkleRootHash: '4a5e1e4b…a33b',
+  time: new Date("Sat Jan 03 2009 18:15:05 GMT"),
+  bits: 0x1d00ffff, nonce: 2083236893 };
+var hashcode = hash(hash(serializeHeader(header)));
+hashcode.toReverseHexaNotation();</pre>
+<ol class="ex"><li>Seul l’en-tête est haché : version, hash précédent, racine de Merkle, horodatage, bits, nonce.</li><li>Il fait toujours 80 octets (4 + 32 + 32 + 4 + 4 + 4), tous en Little-Endian.</li><li>On calcule <code>hash(hash(...))</code> : le double hachage est conservé pour des raisons historiques.</li><li>Chaque en-tête contient le hash du précédent : modifier un bloc oblige à tout recalculer ensuite.</li></ol></div>
+<div class="box demo"><div class="tabs" id="t6"></div><label for="d6">Nonce (change-le d’une unité)</label><input type="text" id="d6" inputmode="numeric"><div class="o" id="o6"></div></div></div></section>
+
+<section class="s" id="b7"><div class="k">B · Synthèse</div><h2>Du code aux <span class="g">garanties</span></h2><div class="row">
+<div class="box"><h3>hash()</h3><p>Une empreinte de 256 bits qui reflète tout le message.</p></div>
+<div class="box"><h3>nonce et preuve de travail</h3><p>Un travail long à faire, immédiat à vérifier : environ 10 minutes par bloc.</p></div>
+<div class="box"><h3>bits et cible</h3><p>Le niveau de difficulté, ajusté tous les 2016 blocs.</p></div>
+<div class="box"><h3>En-tête et double hash</h3><p>Le lien entre les blocs : altérer un bloc oblige à tout recalculer ensuite.</p></div></div>
+<p style="font-size:.75em;margin-top:14px">Hors périmètre du code du document : structure d’une transaction, signature, clés et arbre de Merkle.</p></section>
+
+<section class="s" id="s14" style="text-align:center;align-items:center">
+ <h2>La blockchain redéfinit la <span class="g">confiance</span>.</h2>
+ <p>Plus de sécurité, plus de transparence, de nouveaux usages.</p>
+ <h1 style="font-size:clamp(34px,7vw,92px);margin-top:.3em">Merci pour votre <span class="g">attention !</span></h1>
+</section>
+</main>
+
+<div id="ui"><button class="alt" id="pv" aria-label="Précédent">←</button><button id="nx" aria-label="Suivant">→</button><button class="alt" id="sm" aria-label="Retour au sommaire">☰ Sommaire</button><div class="dots" id="dots"></div><span class="n" id="cnt"></span><button class="alt" id="fs" aria-label="Plein écran">⛶</button></div>
+
+<script>
+const $=s=>document.querySelector(s);
+/* SHA-256 */
+const K=[],H0=[];(()=>{let n=2,c=0;while(c<64){let p=1;for(let i=2;i*i<=n;i++)if(n%i<1)p=0;if(p){if(c<8)H0[c]=Math.pow(n,.5)%1*4294967296|0;K[c++]=Math.pow(n,1/3)%1*4294967296|0}n++}})();
+function sha(s){const u=typeof s=="string"?new TextEncoder().encode(s):s,l=u.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(u);m[l]=128;const dv=new DataView(m.buffer);dv.setUint32(n-4,l*8);
+const w=new Int32Array(64),R=(x,k)=>x>>>k|x<<32-k;let h=H0.slice();
+for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getInt32(o+i*4);
+for(let i=16;i<64;i++){const a=w[i-15],c=w[i-2];w[i]=w[i-16]+(R(a,7)^R(a,18)^a>>>3)+w[i-7]+(R(c,17)^R(c,19)^c>>>10)|0}
+let[a,b,c,d,e,f,g,q]=h;
+for(let i=0;i<64;i++){const t1=q+(R(e,6)^R(e,11)^R(e,25))+(e&f^~e&g)+K[i]+w[i]|0,t2=(R(a,2)^R(a,13)^R(a,22))+(a&b^a&c^b&c)|0;q=g;g=f;f=e;e=d+t1|0;d=c;c=b;b=a;a=t1+t2|0}
+h=[h[0]+a|0,h[1]+b|0,h[2]+c|0,h[3]+d|0,h[4]+e|0,h[5]+f|0,h[6]+g|0,h[7]+q|0]}
+return h.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("")}
+function tabs(el,items,fn){el.innerHTML="";items.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.onclick=()=>{[...el.children].forEach((x,j)=>x.setAttribute("aria-selected",i==j));fn(i)};el.appendChild(b)});el.children[0].click()}
+/* slides */
+const S=[...document.querySelectorAll(".s")],dots=$("#dots");let cur=0;
+S.forEach((_,i)=>{const d=document.createElement("i");d.onclick=()=>go(i);dots.appendChild(d)});
+function go(n,fromHash){n=Math.max(0,Math.min(S.length-1,n));cur=n;S.forEach((s,i)=>s.classList.toggle("on",i==n));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i==n));
+$("#cnt").textContent=(n+1)+" / "+S.length;$("#bar").style.width=(n+1)/S.length*100+"%";S[n].scrollTop=0;
+if(!fromHash)try{history.replaceState(null,"","#s"+(n+1))}catch(e){location.hash="s"+(n+1)}}
+const goId=id=>go(S.findIndex(s=>s.id==id));
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sm").onclick=()=>goId("sum");
+$("#fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;const k=e.key;if(e.target.matches("button,a")&&(k==" "||k=="Enter"))return;
+if(k=="ArrowRight"||k=="PageDown"||k==" "){e.preventDefault();go(cur+1)}else if(k=="ArrowLeft"||k=="PageUp"){go(cur-1)}else if(k=="Home")go(0);else if(k=="End")go(S.length-1);else if(k=="f"||k=="F")$("#fs").onclick();else if(k=="s"||k=="S")goId("sum")});
+let tx=0,ty=0;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(e.target.closest("input,textarea"))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
+const fromH=()=>{const m=/^#s(\d+)$/.exec(location.hash);go(m?+m[1]-1:0,true)};addEventListener("hashchange",fromH);fromH();
+document.querySelectorAll("[data-go]").forEach(b=>{b.tabIndex=0;if(b.tagName=="A")b.setAttribute("role","button");b.onclick=()=>goId(b.dataset.go);b.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();e.stopPropagation();goId(b.dataset.go)}}});
+/* mining */
+let run=0;const diff=$("#diff");diff.oninput=()=>$("#dv").textContent=diff.value;
+$("#mb").onclick=function(){if(run){run=0;this.textContent="Lancer le minage";return}
+const z=+diff.value,pre="0".repeat(z),base="Bloc 842 | Alice → Bob : 0,5 BTC | nonce=",t0=performance.now();let n=0;run=1;this.textContent="Arrêter";
+const up=()=>{$("#mn").firstChild.nodeValue=n.toLocaleString("fr-FR");$("#mt").firstChild.nodeValue=((performance.now()-t0)/1000).toFixed(1)+" s"};
+const step=()=>{if(!run)return;let h;for(const end=n+3000;n<end;n++){h=sha(base+n);if(h.startsWith(pre)){$("#mh").innerHTML="<i>"+h.slice(0,z)+"</i>"+h.slice(z);up();run=0;$("#mb").textContent="Miner à nouveau";return}}
+$("#mh").textContent=h;up();requestAnimationFrame(step)};step()};
+/* timeline */
+const TL=[["2008","En octobre 2008, Satoshi Nakamoto publie le livre blanc de Bitcoin : un paiement de pair à pair, sans tiers de confiance."],["2009","Le bloc de genèse est créé le 3 janvier 2009. Le réseau Bitcoin démarre."],["2024","Quatrième halving : la récompense passe à 3,125 BTC par bloc."]];
+tabs($("#tlt"),TL.map(t=>t[0]),i=>$("#tlp").textContent=TL[i][1]);
+/* briques */
+const BR=[["Empreinte (hash)","Calculée à partir des données (ex. SHA-256), elle permet de détecter toute modification."],["Bloc","Un lot de transactions validées, avec un en-tête : hash précédent, date, nonce, difficulté."],["Chaîne","Une suite de blocs où chacun contient l’empreinte du précédent, ce qui assure la cohérence du registre."],["Réseau","Des milliers de nœuds indépendants qui gardent chacun une copie du registre et le valident."]];
+tabs($("#bt"),BR.map(b=>b[0]),i=>$("#bc").innerHTML="<h3>"+BR[i][0]+"</h3><p style='color:var(--ink)'>"+BR[i][1]+"</p>");
+$("#hin").oninput=()=>$("#hout").textContent=sha($("#hin").value);$("#hin").oninput();
+/* chain */
+const D=["Alice → Bob : 0,5 BTC","Bob → Chloé : 0,2 BTC","Chloé → David : 0,1 BTC"],blocks=D.map(d=>({d,n:0,h:""})),Z="00",P0="0".repeat(64);
+const ch=$("#chain");blocks.forEach((b,i)=>{const e=document.createElement("div");e.className="blk";e.innerHTML=`<h3>Bloc ${i+1}<span class="st"></span></h3><textarea rows="2" aria-label="Données du bloc ${i+1}"></textarea><dl><dt>Hash précédent</dt><dd class="mono p"></dd><dt>Nonce</dt><dd class="mono n"></dd><dt>Hash</dt><dd class="mono h"></dd></dl><button class="alt">Miner ce bloc</button>`;
+const ta=e.querySelector("textarea");ta.value=b.d;ta.oninput=ev=>{b.d=ev.target.value;draw()};e.querySelector("button").onclick=()=>{mine(i);draw()};b.el=e;ch.appendChild(e)});
+function draw(){blocks.forEach((b,i)=>{b.p=i?blocks[i-1].h:P0;b.h=sha(b.p+b.d+b.n);const ok=b.h.startsWith(Z);b.el.classList.toggle("bad",!ok);b.el.querySelector(".st").textContent=ok?"valide":"invalide";b.el.querySelector(".p").textContent=b.p.slice(0,18)+"…";b.el.querySelector(".n").textContent=b.n;b.el.querySelector(".h").textContent=b.h.slice(0,18)+"…"})}
+function mine(i){const p=i?blocks[i-1].h:P0;let n=0;while(!sha(p+blocks[i].d+n).startsWith(Z))n++;blocks[i].n=n;blocks[i].h=sha(p+blocks[i].d+n)}
+blocks.forEach((b,i)=>mine(i));draw();
+/* halving */
+const HY=["2009","2012","2016","2020","2024","≈2028","≈2032","≈2036"],bars=$("#bars");
+HY.forEach((y,i)=>{const b=document.createElement("button");b.className="bar";b.style.height=(100/2**i*1.8+6)+"px";b.setAttribute("aria-label","Époque "+y);b.title=y;bars.appendChild(b);b.onclick=()=>hv(i)});
+function hv(i){[...bars.children].forEach((b,j)=>b.className="bar"+(j==i?" on":j<i?" past":""));const r=50/2**i,s=10.5*(2-2**(1-i));$("#hr").firstChild.nodeValue=(r<1?r.toFixed(3):String(r).replace(".",","))+" BTC";$("#hs").firstChild.nodeValue=(s/21*100).toFixed(1).replace(".",",")+" %";$("#hp").style.width=(s/21*100)+"%"}hv(4);
+/* bilan */
+const BL={"Avantages":["var(--ok)",[["Sécurité et intégrité","Modifier un bloc invalide toute la suite de la chaîne."],["Décentralisation","Pas d’intermédiaire unique : des milliers de nœuds gardent une copie du registre."],["Transparence et traçabilité","Les transactions sont dans un registre partagé que chacun peut vérifier."]]],"Limites":["var(--g)",[["Scalabilité","Bien moins de transactions traitées que les systèmes de paiement classiques."],["Consommation énergétique","La preuve de travail demande beaucoup de calcul, donc d’électricité."],["Frais et délais variables","Ils dépendent de l’affluence, avec un bloc toutes les 10 minutes en moyenne."]]],"Risques":["var(--bad)",[["Fraudes et arnaques","Escroqueries et phishing : une transaction validée ne peut pas être annulée."],["Volatilité du prix","La valeur peut varier fortement en peu de temps."],["Incertitudes réglementaires","Les règles changent d’un pays à l’autre."]]]};
+tabs($("#bxt"),Object.keys(BL),i=>{const n=Object.keys(BL)[i],l=$("#bxl");l.innerHTML="";l.style.setProperty("--k",BL[n][0]);BL[n][1].forEach(x=>{const li=document.createElement("li");li.innerHTML="<b>"+x[0]+"</b>"+x[1];l.appendChild(li)})});
+/* tx */
+const TX=[["Alice","Création","Alice crée et signe une transaction de 0,5 BTC vers l’adresse de Bob, avec sa clé privée."],["Réseau","Diffusion","La transaction est diffusée à tous les nœuds, qui vérifient la signature avec la clé publique d’Alice."],["Mineurs","Validation","Les mineurs la vérifient et l’ajoutent à un nouveau bloc grâce à la preuve de travail."],["Chaîne","Confirmation","Le bloc est ajouté à la blockchain."],["Bob","Réception","Après plusieurs confirmations, Bob reçoit ses 0,5 BTC."]];
+const fl=$("#fl");TX.forEach(t=>{const d=document.createElement("div");d.className="node";d.textContent=t[0];fl.appendChild(d)});
+tabs($("#tt"),TX.map((t,i)=>(i+1)+". "+t[1]),i=>{[...fl.children].forEach((n,j)=>n.classList.toggle("on",j==i));$("#tp").textContent=TX[i][2]});
+/* Partie B : lib */
+const hx=a=>[...a].map(x=>x.toString(16).padStart(2,"0")).join(""),unhex=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16)),H=u=>unhex(sha(u)),rev=a=>hx([...a].reverse());
+const le32=n=>{const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,n>>>0,true);return b};
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let p=0;a.forEach(x=>{o.set(x,p);p+=x.length});return o};
+const le256=h=>unhex(h).reverse(),enc=s=>new TextEncoder().encode(s);
+const ser=h=>cat(le32(h.version),le256(h.prev),le256(h.merkle),le32(h.time),le32(h.bits),le32(h.nonce));
+const bhash=h=>rev(H(H(ser(h))));
+function pow(msg,z){const m=enc(msg),p="0".repeat(z);for(let n=0;;n++){const nl=le32(n),r=rev(H(cat(m,nl)));if(r.startsWith(p))return{n,nl:hx(nl),r}}}
+function dec(bits){const e=bits>>>24,m=BigInt(bits&0x7fffff),t=e>=3?m<<BigInt(8*(e-3)):m>>BigInt(8*(3-e));return{e,m,t,neg:!!(bits&0x800000)}}
+const MAXT=dec(0x1d00ffff).t,diffOf=t=>t?Number(MAXT*10000n/t)/10000:0,sp=(h,z)=>"<i>"+h.slice(0,z)+"</i>"+h.slice(z);
+$("#d1").oninput=()=>{const m=$("#d1").value,d=hx(H(enc(m)));$("#o1").innerHTML="Octets : "+hx(enc(m))+"<br>SHA-256 : "+d+(m=="hello world"&&d.startsWith("b94d27b9")?'<br><span class="ok">Identique à l’exemple du document.</span>':"")};$("#d1").oninput();
+$("#d2").oninput=()=>{const n=Math.max(0,Math.min(4294967295,parseInt($("#d2").value)||0)),d=hx(H(cat(enc("hello world"),le32(n))));$("#o2").innerHTML="Big-Endian : "+n.toString(16).padStart(8,"0")+"<br>Little-Endian : "+hx(le32(n))+"<br>SHA-256(hello world + nonce) : "+d+(n==1000?'<br><span class="ok">Identique à l’exemple du document (51b25831…).</span>':"")};$("#d2").oninput();
+$("#r3").oninput=()=>$("#z3").textContent=$("#r3").value;
+$("#go3").onclick=()=>{const z=+$("#r3").value,t0=performance.now(),r=pow($("#d3").value,z);$("#o3").innerHTML="Nonce (LE) : "+r.nl+" (essai n° "+r.n.toLocaleString("fr-FR")+")<br>Empreinte inversée : "+sp(r.r,z)+"<br>Temps : "+Math.round(performance.now()-t0)+" ms"+(r.nl=="0e000000"&&z==2?'<br><span class="ok">Identique à l’exemple du document.</span>':"")};
+const B4=()=>{const v=parseInt($("#d4").value,16);if(!(v>=0)){$("#o4").textContent="Saisis 8 chiffres hexadécimaux.";return}const d=dec(v>>>0),t=d.t.toString(16).padStart(64,"0");$("#o4").innerHTML="Exposant : "+d.e+" · Mantisse : 0x"+d.m.toString(16)+"<br>Cible : "+t.replace(/^(0*)/,"<i>$1</i>")+"<br>Indice de difficulté : "+diffOf(d.t).toLocaleString("fr-FR")};
+$("#d4").oninput=B4;document.querySelectorAll("#b4 [data-v]").forEach(b=>b.onclick=()=>{$("#d4").value=b.dataset.v;B4()});B4();
+$("#r5").oninput=()=>{const j=+$("#r5").value,f=(j/14).toFixed(3).replace(".",",");$("#z5").textContent=j;$("#o5").innerHTML="Facteur : "+j+" / 14 = "+f+"<br>"+(j<14?"La cible est multipliée par "+f+' : <span class="ok">le travail devient plus difficile (blocs trop rapides).</span>':j>14?"La cible est multipliée par "+f+' : <span class="ko">le travail devient plus facile (blocs trop lents).</span>':"Cible inchangée.")};$("#r5").oninput();
+const HD=[["Bloc 0 (genesis)",{version:1,prev:"0".repeat(64),merkle:"4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",time:1231006505,bits:0x1d00ffff,nonce:2083236893}],["Bloc 125552",{version:1,prev:"00000000000008a3a41b85b8b29ad444def299fee21793cd8b9e567eab02cd81",merkle:"2b12fcf1b09288fcaff797d71e950e71ae42b91e8bdb2304758dfcffc2b620e3",time:1305998791,bits:440711666,nonce:2504433986}]];let hi=0;
+function R6(){const h=Object.assign({},HD[hi][1]);h.nonce=Math.max(0,Math.min(4294967295,parseInt($("#d6").value)||0));const sh=hx(ser(h)),r=bhash(h),ok=BigInt("0x"+r)<=dec(h.bits).t;
+$("#o6").innerHTML="Horodatage : "+new Date(h.time*1000).toUTCString()+"<br>En-tête ("+sh.length/2+" octets) :<br>"+sh+"<br>Hash(Hash(en-tête)) inversé :<br>"+sp(r,r.match(/^0*/)[0].length)+"<br>"+(ok?'<span class="ok">Empreinte ≤ cible : preuve de travail valide.</span>':'<span class="ko">Empreinte &gt; cible : preuve de travail invalide.</span>')+(h.nonce==HD[hi][1].nonce?'<br><span class="ok">Identique à la valeur du document.</span>':"")}
+tabs($("#t6"),HD.map(x=>x[0]),i=>{hi=i;$("#d6").value=HD[i][1].nonce;R6()});$("#d6").oninput=R6;
+</script>
+</body>
+</html>
