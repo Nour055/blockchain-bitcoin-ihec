@@ -74,36 +74,13 @@ ul.toc a b{color:var(--b);font-family:ui-monospace,Menlo,Consolas,monospace;marg
 
 <section class="s" id="sum"><h2><span class="g">Sommaire</span></h2><div class="row">
  <div class="box"><h3><span class="g">PARTIE A</span></h3><p style="margin-bottom:10px">Comprendre la blockchain et Bitcoin</p>
-  <ul class="toc"><li><a data-go="s3"><b>A1.</b>Monnaie et confiance</a></li><li><a data-go="s5"><b>A2.</b>Fondements de la blockchain</a></li><li><a data-go="s7"><b>A3.</b>Minage et consensus</a></li><li><a data-go="s8"><b>A4.</b>Économie du Bitcoin</a></li><li><a data-go="s9"><b>A5.</b>Sécurité et transactions</a></li><li><a data-go="s10"><b>A6.</b>Écosystème et applications</a></li></ul>
+  <ul class="toc"><li><a data-go="s4"><b>A1.</b>Monnaie et confiance</a></li><li><a data-go="s5"><b>A2.</b>Fondements de la blockchain</a></li><li><a data-go="s7"><b>A3.</b>Minage et consensus</a></li><li><a data-go="s8"><b>A4.</b>Économie du Bitcoin</a></li><li><a data-go="s9"><b>A5.</b>Sécurité et transactions</a></li><li><a data-go="s10"><b>A6.</b>Écosystème et applications</a></li></ul>
   <button data-go="sA">Aller à la partie A</button></div>
  <div class="box"><h3><span class="g">PARTIE B</span></h3><p style="margin-bottom:10px">Comprendre le code</p>
-  <ul class="toc"><li><a data-go="b1"><b>B1.</b>Fonction de hachage</a></li><li><a data-go="b2"><b>B2.</b>Nonce et encodage</a></li><li><a data-go="b3"><b>B3.</b>Preuve de travail</a></li><li><a data-go="b4"><b>B4.</b>Cible et difficulté</a></li><li><a data-go="b5"><b>B5.</b>Ajustement de difficulté</a></li><li><a data-go="b6"><b>B6.</b>En-tête et double hash</a></li></ul>
+  <ul class="toc"><li><a data-go="b1"><b>B1.</b>Fonction de hachage</a></li><li><a data-go="b2"><b>B2.</b>Nonce et encodage</a></li><li><a data-go="b3"><b>B3.</b>Preuve de travail</a></li><li><a data-go="b4"><b>B4.</b>Cible et difficulté</a></li><li><a data-go="b5"><b>B5.</b>Ajustement de difficulté</a></li><li><a data-go="b6"><b>B6.</b>En-tête et double hash</a></li><li><a data-go="b7"><b>B7.</b>Synthèse</a></li></ul>
   <button data-go="sB">Aller à la partie B</button></div></div></section>
 
-<section class="s big" id="sA"><div class="k">PARTIE A</div><h1><span class="g">Comprendre</span><br>la blockchain<br>et Bitcoin</h1><p style="font-size:1.1em">Comment Bitcoin fonctionne-t-il sans autorité centrale ?</p></section>
-
-<section class="s" id="s2"><div style="max-width:660px;width:100%">
- <div class="k">Pour commencer</div><h2>Mine un <span class="g">bloc</span></h2>
- <p>Trouver un hash qui commence par des zéros demande du travail, le vérifier est immédiat.</p>
- <div class="box" aria-live="polite">
-  <div style="display:flex;gap:14px;align-items:center"><div class="coin">₿</div><span class="mono" style="color:var(--mute)">SHA-256 calculé dans ton navigateur</span></div>
-  <div class="hash" id="mh">Le hash cherché doit commencer par des zéros.</div>
-  <label for="diff" style="font-size:.8em">Difficulté : <b id="dv">3</b> zéros au début</label>
-  <input type="range" id="diff" min="1" max="5" value="3">
-  <div style="display:flex;gap:28px;margin:10px 0"><div class="stat" id="mn">0<small>nonce testé</small></div><div class="stat" id="mt">0 s<small>durée</small></div></div>
-  <button id="mb">Lancer le minage</button>
- </div>
- <p style="font-size:.75em;margin-top:10px">Chaque zéro de plus rend la recherche 16 fois plus longue : c’est la preuve de travail.</p>
-</div></section>
-
-<section class="s" id="s3"><div class="k">A1 · Monnaie et confiance</div>
- <h2>Blockchain <span class="g">≠</span> Bitcoin</h2>
- <div class="row">
-  <div class="box"><h3>Blockchain</h3><p>Un registre partagé entre plusieurs ordinateurs. Les données sont regroupées en <b>blocs</b>, reliés par des empreintes cryptographiques et vérifiés selon des règles communes.</p></div>
-  <div class="box"><h3>Bitcoin</h3><p>Une monnaie numérique et un réseau pair-à-pair lancé en <b>2009</b>. Il utilise une blockchain pour enregistrer les transactions et empêcher la <b>double dépense</b>.</p></div>
- </div>
- <div class="take"><b>À retenir :</b> Bitcoin utilise une blockchain, mais toutes les blockchains ne sont pas Bitcoin.</div>
-</section>
+<section class="s big" id="sA"><div class="k">PARTIE A</div><h1><span class="g">Comprendre</span><br>la blockchain<br>et Bitcoin</h1><p style="font-size:1.1em">Monnaie, confiance, blocs, chaînage, preuve de travail, clés et cryptomonnaies.</p></section>
 
 <section class="s" id="s4"><div class="k">A1 · Monnaie et confiance</div>
  <h2>Pourquoi <span class="g">Bitcoin</span> ?</h2>
@@ -112,6 +89,15 @@ ul.toc a b{color:var(--b);font-family:ui-monospace,Menlo,Consolas,monospace;marg
   <div class="box"><h3>La double dépense</h3><p>Un fichier numérique se copie facilement. Bitcoin la résout avec un registre partagé, des règles ouvertes et la preuve de travail.</p></div>
  </div>
  <div class="box" style="margin-top:16px"><div class="tabs" id="tlt"></div><p id="tlp" style="color:var(--ink)"></p></div>
+</section>
+
+<section class="s" id="s3"><div class="k">A1 · Monnaie et confiance</div>
+ <h2>Blockchain <span class="g">≠</span> Bitcoin</h2>
+ <div class="row">
+  <div class="box"><h3>Blockchain</h3><p>Un registre partagé entre plusieurs ordinateurs. Les données sont regroupées en <b>blocs</b>, reliés par des empreintes cryptographiques et vérifiés selon des règles communes.</p></div>
+  <div class="box"><h3>Bitcoin</h3><p>Une monnaie numérique et un réseau pair-à-pair lancé en <b>2009</b>. Il utilise une blockchain pour enregistrer les transactions et empêcher la <b>double dépense</b>.</p></div>
+ </div>
+ <div class="take"><b>À retenir :</b> Bitcoin utilise une blockchain, mais toutes les blockchains ne sont pas Bitcoin.</div>
 </section>
 
 <section class="s" id="s5"><div class="k">A2 · Fondements de la blockchain</div>
@@ -135,6 +121,20 @@ ul.toc a b{color:var(--b);font-family:ui-monospace,Menlo,Consolas,monospace;marg
   <div class="box"><h3>Récompense du mineur</h3><p>De nouveaux bitcoins créés, plus les frais de transaction payés par les utilisateurs.</p></div>
  </div>
 </section>
+
+<section class="s" id="s2"><div style="max-width:660px;width:100%">
+ <div class="k">A3 · Minage et consensus</div><h2>Mine un <span class="g">bloc</span></h2>
+ <p>Trouver un hash qui commence par des zéros demande du travail, le vérifier est immédiat.</p>
+ <div class="box" aria-live="polite">
+  <div style="display:flex;gap:14px;align-items:center"><div class="coin">₿</div><span class="mono" style="color:var(--mute)">SHA-256 calculé dans ton navigateur</span></div>
+  <div class="hash" id="mh">Le hash cherché doit commencer par des zéros.</div>
+  <label for="diff" style="font-size:.8em">Difficulté : <b id="dv">3</b> zéros au début</label>
+  <input type="range" id="diff" min="1" max="5" value="3">
+  <div style="display:flex;gap:28px;margin:10px 0"><div class="stat" id="mn">0<small>nonce testé</small></div><div class="stat" id="mt">0 s<small>durée</small></div></div>
+  <button id="mb">Lancer le minage</button>
+ </div>
+ <p style="font-size:.75em;margin-top:10px">Chaque zéro de plus rend la recherche 16 fois plus longue : c’est la preuve de travail.</p>
+</div></section>
 
 <section class="s" id="s8"><div class="k">A4 · Économie du Bitcoin</div><h2>Récompense et <span class="g">halving</span></h2>
  <p>Tous les <b>210 000 blocs</b> (environ 4 ans), la récompense est divisée par deux. Clique sur une époque.</p>
@@ -188,7 +188,7 @@ ul.toc a b{color:var(--b);font-family:ui-monospace,Menlo,Consolas,monospace;marg
  </div>
 </section>
 
-<section class="s big" id="sB"><div class="k">PARTIE B</div><h1><span class="g">Comprendre</span><br>le code</h1><p style="font-size:1.1em">Comment ces concepts sont réalisés techniquement dans le code JavaScript (Node.js) ?</p></section>
+<section class="s big" id="sB"><div class="k">PARTIE B</div><h1><span class="g">Comprendre</span><br>le code</h1><p style="font-size:1.1em">comment ces concepts sont réalisés techniquement dans le code JavaScript (Node.js) ?</p></section>
 
 <section class="s" id="b1"><div class="k">B1 · Fonction de hachage</div><h2>Le <span class="g">hash</span></h2><div class="cols"><div>
 <pre>var crypto = require("crypto");
@@ -246,7 +246,7 @@ hashcode.toReverseHexaNotation();</pre>
 <ol class="ex"><li>Seul l’en-tête est haché : version, hash précédent, racine de Merkle, horodatage, bits, nonce.</li><li>Il fait toujours 80 octets (4 + 32 + 32 + 4 + 4 + 4), tous en Little-Endian.</li><li>On calcule <code>hash(hash(...))</code> : le double hachage est conservé pour des raisons historiques.</li><li>Chaque en-tête contient le hash du précédent : modifier un bloc oblige à tout recalculer ensuite.</li></ol></div>
 <div class="box demo"><div class="tabs" id="t6"></div><label for="d6">Nonce (change-le d’une unité)</label><input type="text" id="d6" inputmode="numeric"><div class="o" id="o6"></div></div></div></section>
 
-<section class="s" id="b7"><div class="k">B · Synthèse</div><h2>Du code aux <span class="g">garanties</span></h2><div class="row">
+<section class="s" id="b7"><div class="k">B7 · Synthèse</div><h2>Du code aux <span class="g">garanties</span></h2><div class="row">
 <div class="box"><h3>hash()</h3><p>Une empreinte de 256 bits qui reflète tout le message.</p></div>
 <div class="box"><h3>nonce et preuve de travail</h3><p>Un travail long à faire, immédiat à vérifier : environ 10 minutes par bloc.</p></div>
 <div class="box"><h3>bits et cible</h3><p>Le niveau de difficulté, ajusté tous les 2016 blocs.</p></div>
